@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1400 252">
+<defs>
+<path id="fir" d="M-2 4v-23l-11 4 3-5-14 4 12-15-7 3 9-12-10 3 12-17-7 3 9-14-5 1 8-17-3 1L0-100l6 22-3-2 6 15-4-1 10 16-7-4 11 18-9-3 9 12-6-1 12 13-15-5 3 5-11-5V4Z"/>
+</defs>
+<path d="M0 152Q86 148 149 186T330 211L610 208 863 221 1125 193Q1312 151 1400 152V252H0Z" fill="#132e39"/>
+<g fill="#112d36"><use xlink:href="#fir" transform="translate(12.0 233.0) scale(1.95)"/>
+<use xlink:href="#fir" transform="translate(44.9 236.2) scale(1.48)"/>
+<use xlink:href="#fir" transform="translate(64.4 239.0) scale(1.26)"/>
+<use xlink:href="#fir" transform="translate(87.2 241.0) scale(1.61)"/>
+<use xlink:href="#fir" transform="translate(122.5 241.9) scale(1.28)"/>
+<use xlink:href="#fir" transform="translate(151.5 241.7) scale(0.83)"/>
+<use xlink:href="#fir" transform="translate(169.5 240.4) scale(0.95)"/>
+<use xlink:href="#fir" transform="translate(196.5 238.1) scale(0.83)"/>
+<use xlink:href="#fir" transform="translate(232.4 235.2) scale(0.49)"/>
+<use xlink:href="#fir" transform="translate(257.0 231.9) scale(0.47)"/>
+<use xlink:href="#fir" transform="translate(275.6 228.8) scale(0.49)"/>
+<use xlink:href="#fir" transform="translate(306.8 226.3) scale(0.32)"/>
+<use xlink:href="#fir" transform="translate(341.0 224.6) scale(0.28)"/>
+<use xlink:href="#fir" transform="translate(361.8 224.0) scale(0.36)"/>
+<use xlink:href="#fir" transform="translate(383.0 224.6) scale(0.30)"/>
+<use xlink:href="#fir" transform="translate(417.5 226.3) scale(0.23)"/>
+<use xlink:href="#fir" transform="translate(448.3 228.8) scale(0.31)"/>
+<use xlink:href="#fir" transform="translate(466.7 231.9) scale(0.32)"/>
+<use xlink:href="#fir" transform="translate(491.8 235.2) scale(0.23)"/>
+<use xlink:href="#fir" transform="translate(527.7 238.1) scale(0.28)"/>
+<use xlink:href="#fir" transform="translate(554.3 240.4) scale(0.34)"/>
+<use xlink:href="#fir" transform="translate(572.3 241.7) scale(0.25)"/>
+<use xlink:href="#fir" transform="translate(601.8 241.9) scale(0.25)"/>
+<use xlink:href="#fir" transform="translate(636.9 241.0) scale(0.34)"/>
+<use xlink:href="#fir" transform="translate(659.3 239.0) scale(0.28)"/>
+<use xlink:href="#fir" transform="translate(679.1 236.2) scale(0.23)"/>
+<use xlink:href="#fir" transform="translate(712.3 233.0) scale(0.32)"/>
+<use xlink:href="#fir" transform="translate(744.8 229.8) scale(0.31)"/>
+<use xlink:href="#fir" transform="translate(764.1 227.0) scale(0.23)"/>
+<use xlink:href="#fir" transform="translate(787.3 225.0) scale(0.29)"/>
+<use xlink:href="#fir" transform="translate(822.8 224.1) scale(0.33)"/>
+<use xlink:href="#fir" transform="translate(851.3 224.3) scale(0.24)"/>
+<use xlink:href="#fir" transform="translate(869.3 225.6) scale(0.26)"/>
+<use xlink:href="#fir" transform="translate(896.8 227.9) scale(0.34)"/>
+<use xlink:href="#fir" transform="translate(932.5 230.8) scale(0.27)"/>
+<use xlink:href="#fir" transform="translate(956.7 234.1) scale(0.23)"/>
+<use xlink:href="#fir" transform="translate(975.5 237.2) scale(0.33)"/>
+<use xlink:href="#fir" transform="translate(1007.2 239.7) scale(0.31)"/>
+<use xlink:href="#fir" transform="translate(1041.1 241.4) scale(0.23)"/>
+<use xlink:href="#fir" transform="translate(1061.5 242.0) scale(0.32)"/>
+<use xlink:href="#fir" transform="translate(1083.0 241.4) scale(0.38)"/>
+<use xlink:href="#fir" transform="translate(1117.8 239.7) scale(0.30)"/>
+<use xlink:href="#fir" transform="translate(1148.2 237.2) scale(0.38)"/>
+<use xlink:href="#fir" transform="translate(1166.5 234.1) scale(0.59)"/>
+<use xlink:href="#fir" transform="translate(1192.0 230.8) scale(0.56)"/>
+<use xlink:href="#fir" transform="translate(1227.9 227.9) scale(0.60)"/>
+<use xlink:href="#fir" transform="translate(1254.0 225.6) scale(1.03)"/>
+<use xlink:href="#fir" transform="translate(1272.1 224.3) scale(1.11)"/>
+<use xlink:href="#fir" transform="translate(1302.0 224.1) scale(0.97)"/>
+<use xlink:href="#fir" transform="translate(1337.0 225.0) scale(1.48)"/>
+<use xlink:href="#fir" transform="translate(1359.0 227.0) scale(1.74)"/>
+<use xlink:href="#fir" transform="translate(1379.1 229.8) scale(1.31)"/>
+</g>
+<g fill="#0b242f"><use xlink:href="#fir" transform="translate(24.0 233.0) scale(1.63)"/>
+<use xlink:href="#fir" transform="translate(64.1 237.0) scale(1.23)"/>
+<use xlink:href="#fir" transform="translate(90.8 240.2) scale(1.01)"/>
+<use xlink:href="#fir" transform="translate(120.8 241.8) scale(1.23)"/>
+<use xlink:href="#fir" transform="translate(163.4 241.7) scale(0.91)"/>
+<use xlink:href="#fir" transform="translate(199.6 239.7) scale(0.55)"/>
+<use xlink:href="#fir" transform="translate(224.8 236.4) scale(0.58)"/>
+<use xlink:href="#fir" transform="translate(259.1 232.3) scale(0.49)"/>
+<use xlink:href="#fir" transform="translate(302.2 228.4) scale(0.28)"/>
+<use xlink:href="#fir" transform="translate(334.0 225.4) scale(0.28)"/>
+<use xlink:href="#fir" transform="translate(359.8 224.1) scale(0.32)"/>
+<use xlink:href="#fir" transform="translate(398.3 224.5) scale(0.23)"/>
+<use xlink:href="#fir" transform="translate(439.7 226.8) scale(0.21)"/>
+<use xlink:href="#fir" transform="translate(467.7 230.3) scale(0.29)"/>
+<use xlink:href="#fir" transform="translate(496.1 234.4) scale(0.25)"/>
+<use xlink:href="#fir" transform="translate(537.8 238.2) scale(0.19)"/>
+<use xlink:href="#fir" transform="translate(575.9 240.9) scale(0.27)"/>
+<use xlink:href="#fir" transform="translate(601.5 242.0) scale(0.27)"/>
+<use xlink:href="#fir" transform="translate(633.8 241.2) scale(0.19)"/>
+<use xlink:href="#fir" transform="translate(676.9 238.7) scale(0.24)"/>
+<use xlink:href="#fir" transform="translate(710.7 235.1) scale(0.29)"/>
+<use xlink:href="#fir" transform="translate(736.0 230.9) scale(0.21)"/>
+<use xlink:href="#fir" transform="translate(772.7 227.3) scale(0.21)"/>
+<use xlink:href="#fir" transform="translate(815.1 224.8) scale(0.29)"/>
+<use xlink:href="#fir" transform="translate(844.7 224.0) scale(0.24)"/>
+<use xlink:href="#fir" transform="translate(871.7 225.1) scale(0.19)"/>
+<use xlink:href="#fir" transform="translate(912.1 227.8) scale(0.27)"/>
+<use xlink:href="#fir" transform="translate(951.9 231.6) scale(0.27)"/>
+<use xlink:href="#fir" transform="translate(978.3 235.7) scale(0.19)"/>
+<use xlink:href="#fir" transform="translate(1008.8 239.2) scale(0.25)"/>
+<use xlink:href="#fir" transform="translate(1051.5 241.5) scale(0.30)"/>
+<use xlink:href="#fir" transform="translate(1087.3 241.9) scale(0.23)"/>
+<use xlink:href="#fir" transform="translate(1112.4 240.6) scale(0.26)"/>
+<use xlink:href="#fir" transform="translate(1147.2 237.6) scale(0.41)"/>
+<use xlink:href="#fir" transform="translate(1190.1 233.7) scale(0.41)"/>
+<use xlink:href="#fir" transform="translate(1221.5 229.6) scale(0.44)"/>
+<use xlink:href="#fir" transform="translate(1247.5 226.3) scale(0.80)"/>
+<use xlink:href="#fir" transform="translate(1286.4 224.3) scale(0.94)"/>
+<use xlink:href="#fir" transform="translate(1327.6 224.2) scale(0.83)"/>
+<use xlink:href="#fir" transform="translate(1355.2 225.8) scale(1.26)"/>
+<use xlink:href="#fir" transform="translate(1384.0 229.0) scale(1.54)"/>
+</g>
+<path d="M0 198Q86 196 156 210T499 222Q747 198 968 218T1277 209Q1330 197 1400 198V252H0Z" fill="#0b242f"/>
+<g fill="#091824"><use xlink:href="#fir" transform="translate(8.0 233.0) scale(1.17)"/>
+<use xlink:href="#fir" transform="translate(50.8 237.3) scale(0.88)"/>
+<use xlink:href="#fir" transform="translate(80.2 240.5) scale(0.73)"/>
+<use xlink:href="#fir" transform="translate(112.9 242.0) scale(0.90)"/>
+<use xlink:href="#fir" transform="translate(158.2 241.2) scale(0.69)"/>
+<use xlink:href="#fir" transform="translate(197.1 238.5) scale(0.43)"/>
+<use xlink:href="#fir" transform="translate(225.0 234.5) scale(0.49)"/>
+<use xlink:href="#fir" transform="translate(262.0 230.1) scale(0.45)"/>
+<use xlink:href="#fir" transform="translate(307.7 226.4) scale(0.29)"/>
+<use xlink:href="#fir" transform="translate(342.3 224.3) scale(0.32)"/>
+<use xlink:href="#fir" transform="translate(370.8 224.3) scale(0.39)"/>
+<use xlink:href="#fir" transform="translate(412.0 226.4) scale(0.29)"/>
+<use xlink:href="#fir" transform="translate(456.1 230.1) scale(0.27)"/>
+<use xlink:href="#fir" transform="translate(486.8 234.5) scale(0.37)"/>
+<use xlink:href="#fir" transform="translate(517.9 238.5) scale(0.32)"/>
+<use xlink:href="#fir" transform="translate(562.2 241.2) scale(0.25)"/>
+<use xlink:href="#fir" transform="translate(603.0 242.0) scale(0.35)"/>
+<use xlink:href="#fir" transform="translate(631.3 240.5) scale(0.36)"/>
+<use xlink:href="#fir" transform="translate(666.3 237.3) scale(0.26)"/>
+<use xlink:href="#fir" transform="translate(712.1 233.0) scale(0.31)"/>
+<use xlink:href="#fir" transform="translate(748.6 228.7) scale(0.38)"/>
+<use xlink:href="#fir" transform="translate(776.6 225.5) scale(0.28)"/>
+<use xlink:href="#fir" transform="translate(816.0 224.0) scale(0.28)"/>
+<use xlink:href="#fir" transform="translate(861.1 224.8) scale(0.38)"/>
+<use xlink:href="#fir" transform="translate(893.4 227.5) scale(0.31)"/>
+<use xlink:href="#fir" transform="translate(923.1 231.5) scale(0.25)"/>
+<use xlink:href="#fir" transform="translate(966.2 235.9) scale(0.36)"/>
+<use xlink:href="#fir" transform="translate(1008.6 239.6) scale(0.35)"/>
+<use xlink:href="#fir" transform="translate(1037.8 241.7) scale(0.26)"/>
+<use xlink:href="#fir" transform="translate(1070.9 241.7) scale(0.34)"/>
+<use xlink:href="#fir" transform="translate(1116.4 239.6) scale(0.42)"/>
+<use xlink:href="#fir" transform="translate(1154.8 235.9) scale(0.34)"/>
+<use xlink:href="#fir" transform="translate(1182.7 231.5) scale(0.41)"/>
+<use xlink:href="#fir" transform="translate(1220.1 227.5) scale(0.65)"/>
+<use xlink:href="#fir" transform="translate(1265.8 224.8) scale(0.63)"/>
+<use xlink:href="#fir" transform="translate(1299.9 224.0) scale(0.63)"/>
+<use xlink:href="#fir" transform="translate(1328.6 225.5) scale(1.00)"/>
+<use xlink:href="#fir" transform="translate(1370.2 228.7) scale(1.02)"/>
+</g>
+<path d="M0 208Q170 216 275 230Q396 245 593 225Q890 215 1176 232Q1346 205 1400 208V252H0Z" fill="#091824"/>
+</svg>

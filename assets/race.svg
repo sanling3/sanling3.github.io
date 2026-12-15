@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 600" fill="none">
+<defs>
+  <linearGradient id="outer" x1="0" y1="0" x2=".96" y2=".12">
+    <stop stop-color="#2250b5"/><stop offset=".18" stop-color="#4677ed"/><stop offset=".32" stop-color="#3264e0"/><stop offset=".58" stop-color="#264ac5"/><stop offset="1" stop-color="#172e91"/>
+  </linearGradient>
+  <linearGradient id="road" x1=".26" y1=".23" x2=".35" y2=".97">
+    <stop stop-color="#ffb847"/><stop offset=".45" stop-color="#ffd775"/><stop offset=".86" stop-color="#ffe7a2"/><stop offset="1" stop-color="#ffce60"/>
+  </linearGradient>
+  <linearGradient id="inner" x1="0" y1="0" x2="0" y2="1">
+    <stop stop-color="#ff810e"/><stop offset="1" stop-color="#ffbf41"/>
+  </linearGradient>
+  <linearGradient id="sky" x1=".19" y1=".17" x2=".78" y2=".83">
+    <stop stop-color="#9be4ff"/><stop offset="1" stop-color="#61adff"/>
+  </linearGradient>
+  <linearGradient id="blueSide" x1=".12" y1=".21" x2=".72" y2="1"><stop stop-color="#4fc8ff"/><stop offset=".45" stop-color="#348bf5"/><stop offset="1" stop-color="#195ce6"/></linearGradient>
+  <path id="edge" d="M940 71C835 74 755 162 591 199C433 235 260 209 136 294C3 385 91 535 455 545C625 550 814 494 945 455"/>
+  <path id="inside" d="M924 145C806 195 767 249 576 287C477 307 395 302 363 326C322 356 512 350 583 335C716 307 774 251 942 207"/>
+  <path id="asphalt" d="M940 71C835 74 755 162 591 199C433 235 260 209 136 294C3 385 91 535 455 545C625 550 814 494 945 455L942 207C774 251 716 307 583 335C512 350 322 356 363 326C395 302 477 307 576 287C767 249 806 195 924 145Z"/>
+  <clipPath id="track"><use xlink:href="#asphalt"/></clipPath>
+  <g id="cloud" fill="white"><path d="M5 48C-6 46 1 23 24 25C29 -8 77 -10 85 17C106 11 122 28 120 35C145 33 145 48 139 48Z"/></g>
+  <g id="arrows" fill="#fff"><path d="M0 0L40 21 1 44H21L59 21 21 0ZM33 0L72 21 34 44H54L92 21 54 0Z"/></g>
+  <pattern id="checks" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)"><path d="M0 0H18V18H36V36H18V18H0Z" fill="#253966"/></pattern>
+  <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle r="1.5" cx="4" cy="4" fill="#fff"/></pattern>
+</defs>
+<use xlink:href="#cloud" transform="translate(403 118) scale(.42)" opacity=".86"/>
+<use xlink:href="#cloud" transform="translate(587 47) scale(1.6)" opacity=".7"/>
+<use xlink:href="#cloud" transform="translate(22 213) scale(1.2)" opacity=".8"/>
+<path d="M372 116C440 26 685 13 905 38L945 330L414 397Z" fill="url(#dots)" opacity=".46"/>
+<!-- The banked curve has a raised outside rail, a narrow inner return and a dropped blue wall. -->
+<use xlink:href="#inside" stroke="#2a4cbb" stroke-width="18" transform="translate(0 26)"/>
+<use xlink:href="#inside" stroke="#5d9cff" stroke-width="31" transform="translate(0 10)"/>
+<use xlink:href="#edge" stroke="url(#outer)" stroke-width="48" transform="translate(0 22)"/>
+<use xlink:href="#edge" stroke="url(#blueSide)" stroke-width="39" transform="translate(0 10)"/>
+<use xlink:href="#edge" stroke="#96d8ff" stroke-width="4" transform="translate(0 12)"/>
+<use xlink:href="#edge" stroke="#fff7da" stroke-width="19"/>
+<use xlink:href="#asphalt" fill="url(#road)"/>
+<g clip-path="url(#track)">
+  <use xlink:href="#inside" stroke="url(#inner)" stroke-width="54"/>
+  <use xlink:href="#edge" stroke="#ffad37" stroke-width="52"/>
+  <use xlink:href="#edge" stroke="#fff5df" stroke-width="33"/>
+  <use xlink:href="#edge" stroke="#ff633c" stroke-width="32" stroke-dasharray="41 42"/>
+  <path d="M930 106C767 201 703 257 467 262C163 268 84 424 376 445C566 459 771 374 952 305" stroke="#fff6e5" stroke-width="7" stroke-dasharray="49 28"/>
+  <path d="M953 402C806 439 645 525 398 511Q206 502 140 435M626 480Q709 464 819 418" stroke="#fff5d1" stroke-width="5" stroke-linecap="round"/>
+  <path d="M625 426Q730 392 862 328" stroke="#fff3bc" stroke-width="4" stroke-linecap="round"/>
+  <use xlink:href="#arrows" transform="translate(540 463) rotate(-12) skewX(13) scale(1.15 .9)"/>
+  <use xlink:href="#arrows" transform="translate(709 412) rotate(-19) skewX(13) scale(1.47 1.2)" opacity=".8"/>
+  <use xlink:href="#arrows" transform="translate(771 177) rotate(155) scale(.58 .54)" opacity=".85"/>
+  <path d="M390 530C259 519 90 468 119 365" stroke="#fff8dd" stroke-width="5" stroke-linecap="round"/>
+  <path d="M703 435L593 318L647 302L797 401Z" fill="url(#checks)" opacity=".12"/>
+</g>
+<use xlink:href="#inside" stroke="#fffcdf" stroke-width="14"/>
+<use xlink:href="#inside" stroke="#ff7943" stroke-width="13" stroke-dasharray="34 31"/>
+<use xlink:href="#edge" stroke="white" stroke-width="4"/>
+</svg>

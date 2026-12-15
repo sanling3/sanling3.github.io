@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fffdf8">
+  <meta name="description" content="张子帆的游戏设计与开发作品集。看《弹珠派对》里一次出牌如何改变赛况，试算三局竞速中的筹码收益，了解分路测试和局域网联机实现。">
+  <title>张子帆 · 游戏设计与开发作品集</title>
+  <meta property="og:title" content="张子帆 · 游戏设计与开发作品集">
+  <meta property="og:description" content="《弹珠派对》｜学院路 Game Jam 2026 入围作品。观看 24 秒实机，体验分裂选球，下载 Windows 试玩版。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sanling3.github.io/">
+  <meta property="og:image" content="https://sanling3.github.io/assets/start.jpg">
+  <meta property="og:image:alt" content="《弹珠派对》水岸回环赛道实机">
+  <link rel="icon" type="image/svg+xml" href="assets/controller.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <script defer src="site.js"></script>
+  <script defer src="motion.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
+<symbol id="ico-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="ico-get" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="ico-arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="ico-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="ico-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="ico-play" viewBox="0 0 24 24"><path d="M6 4.5v15a1.45 1.45 0 0 0 2.2 1.2l12-7.5a1.4 1.4 0 0 0 0-2.4l-12-7.5A1.45 1.45 0 0 0 6 4.5" stroke="none" fill="currentColor"/></symbol>
+<symbol id="ico-close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="ico-trophy" viewBox="0 0 24 24"><path d="M6.2 5H2v2.5a5 5 0 0 0 5 5M18 5h4v2a5 5 0 0 1-5 5M12 16v4m-4 1h8"/><path fill="#ffcb39" d="M6 3h12v5c0 4-2.5 8-6 8S6 12 6 8Z"/><path d="m9 6 .3 2.3" stroke="#fff" stroke-width="1.3"/></symbol>
+<symbol id="ico-captain" viewBox="0 0 24 24"><path fill="#e4edff" d="M5 21H2.5V19A6 6 0 0 1 8 13h4a6 6 0 0 1 5 6v2H5"/><circle cx="9.5" cy="6.5" r="4" fill="#b6d5ff"/><path d="m17.5 11 1.8 3.5 3.7.6-2.8 2.7.8 3.8-3.5-1.8-3.5 1.8.7-3.8-2.8-2.7 3.8-.6Z" fill="#ffcf45"/></symbol>
+<symbol id="ico-calendar" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="17" rx="3" fill="#fff4d1"/><path fill="#ff9266" d="M2 10V7a3 3 0 0 1 3-3h14q3 0 3 3v3z"/><path d="M7 2v4m10-4v4m-9 9 2.5 2.4L16 13"/></symbol>
+<symbol id="ico-code" viewBox="0 0 24 24"><path fill="#cfefe8" d="m12 1 10 5.5v11L12 23 2 17.5v-11z"/><path d="m8.5 9-3 3 3 3m7-6 3 3-3 3m-2.3-7-2.4 8"/></symbol>
+<symbol id="ico-players" viewBox="0 0 24 24"><circle cx="16" cy="7.5" r="3.4" fill="#dde4ff"/><path fill="#dae2fe" d="M16 13h1a6 6 0 0 1 6 6v1h-9"/><circle cx="8" cy="7" r="4" fill="#e9ceff"/><path d="M1 20v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1Z" fill="#f0dcff"/></symbol>
+<symbol id="ico-flag" viewBox="0 0 24 24"><path d="M4 22V3m0 1c6-5 10 4 17-1v11c-7 5-11-4-17 1Z"/></symbol>
+<symbol id="ico-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h1"/></symbol>
+<symbol id="ico-plus" viewBox="0 0 24 24"><path d="M4 12H20M12 4V20"/></symbol>
+<symbol id="ico-menu" viewBox="0 0 24 24"><path d="M3 6H21M3 12H21M3 18H21"/></symbol>
+<symbol id="ico-enlarge" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M10 7v6m-3-3h6"/></symbol>
+</svg>
+<a class="skip" href="#main">跳到正文</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#home" aria-label="张子帆的游戏作品集，回到开头"><img src="assets/controller.svg" alt="" width="50" height="44"><b>张子帆</b><span>游戏作品集</span></a>
+  <nav id="nav" aria-label="作品集目录">
+   <a href="#home" aria-current="location">项目概览</a><a href="#design">玩法设计</a><a href="#development">开发复盘</a><a href="#more">其他作品</a>
+  </nav>
+  <div class="tools">
+   <button id="motion" type="button" aria-label="网页动效" aria-pressed="true" hidden>
+    <svg class="icon waves" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5v14M15 5v14" stroke-width="3.6"/></svg>
+    <svg class="icon still-waves" aria-hidden="true"><use href="#ico-play"/></svg><span>动效</span>
+   </button>
+   <a class="contact" href="#contact"><svg class="icon" aria-hidden="true"><use href="#ico-mail"/></svg>联系我</a>
+   <button id="menuToggle" type="button" aria-label="目录" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#ico-menu"/></svg></button>
+  </div>
+ </div>
+ <div class="reading" aria-hidden="true"><i></i></div>
+</header>
+<main id="main">
+ <section id="home" aria-label="代表作">
+  <div class="hero">
+   <div class="wrap hero-inner">
+    <div class="scene">
+     <div class="fan"><img src="assets/accelerate.svg" alt=""><img src="assets/split.svg" alt=""><img src="assets/attract.svg" alt=""></div>
+     <img class="race" src="assets/race.svg" alt="" fetchpriority="high">
+     <svg class="race racers" viewBox="0 0 900 600" xmlns:xlink="http://www.w3.org/1999/xlink" fill="none" aria-hidden="true">
+<defs>
+  <radialGradient id="red" cx=".32" cy=".22" r=".8"><stop stop-color="#ffb18a"/><stop offset=".39" stop-color="#ff624d"/><stop offset=".73" stop-color="#fc3739"/><stop offset=".91" stop-color="#d41e3f"/><stop offset="1" stop-color="#fb5555"/></radialGradient>
+  <radialGradient id="blue" cx=".3" cy=".24" r=".81"><stop stop-color="#91e5ff"/><stop offset=".35" stop-color="#44adff"/><stop offset=".68" stop-color="#1d7bf8"/><stop offset=".92" stop-color="#134bd4"/><stop offset="1" stop-color="#3475ed"/></radialGradient>
+  <radialGradient id="yellow" cx=".31" cy=".22" r=".82"><stop stop-color="#ffffaa"/><stop offset=".4" stop-color="#ffe659"/><stop offset=".72" stop-color="#ffc424"/><stop offset=".92" stop-color="#f99313"/><stop offset="1" stop-color="#ffbf1f"/></radialGradient>
+  <radialGradient id="mint" cx=".32" cy=".23" r=".79"><stop stop-color="#b1fff4"/><stop offset=".42" stop-color="#49efbe"/><stop offset=".72" stop-color="#11c991"/><stop offset=".93" stop-color="#08a686"/><stop offset="1" stop-color="#1cdc95"/></radialGradient>
+  <linearGradient id="sheen" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient>
+  <radialGradient id="shade"><stop stop-color="#85363c" stop-opacity=".55"/><stop offset="1" stop-color="#d7812c" stop-opacity="0"/></radialGradient>
+  <g id="shine" fill="#fff">
+    <path d="M-86 -30C-59 -111 54 -109 82 -43C45 -81 0 -79 -32 -60Q-67 -34 -86 -30" fill="url(#sheen)"/>
+    <ellipse cx="-4" cy="-66" rx="31" ry="17" transform="rotate(-37)" opacity=".94"/>
+    <ellipse cx="-69" cy="-11" rx="8" ry="10" opacity=".92"/>
+    <path d="M-50 72 Q47 114 91 8 C81 85 10 117 -50 72" opacity=".32"/>
+    <path d="M-91 -25C-83 -72 -32 -105 15 -95" stroke="#fff" stroke-linecap="round" stroke-width="3.6" fill="none" opacity=".62"/>
+    <path d="M-54 0C-31 -29 20 -54 65 -36C27 -42 -19 -25 -54 0" opacity=".13"/>
+    <path d="M79 22Q71 46 55 59" stroke="white" stroke-width="8" stroke-linecap="round" opacity=".53"/>
+  </g>
+  <g id="spark"><path d="M0 -22C3 -6 5 -4 19 0C5 3 3 7 0 22C-3 7 -6 3 -19 0C-5 -4 -3 -7 0 -22Z"/></g>
+
+  <g id="ruby"> <circle r="100" fill="url(#red)"/><use xlink:href="#shine"/>
+ <path d="M-88 4Q-86 34 -63 57" stroke="#ff9c71" stroke-opacity=".73" stroke-width="4.6" stroke-linecap="round"/></g>
+</defs>
+<!-- Waving checkered flag -->
+<g class="flag"><g transform="translate(515 83) rotate(13)">
+ <path d="M0 0V172" stroke="#26396a" stroke-width="8" stroke-linecap="round"/>
+ <path d="M0 0V172" stroke="#748cbc" stroke-width="2.5" stroke-linecap="round"/>
+ <circle cy="-3" r="8" fill="#ffbb2d" stroke="#fff5dc" stroke-width="2.5"/>
+ <g transform="translate(4 6)">
+  <path d="M0 1Q35 -18 68 -5T137 -5V77Q105 90 68 77T0 83Z" fill="white" stroke="#24335b" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M0 1Q14 -6 24 -8V12Q14 14 0 21ZM24 12Q33 10 46 11V31Q34 30 24 32ZM46 -9Q58 -9 68 -5V15Q56 11 46 11ZM68 15Q80 20 91 21V41Q81 40 68 35ZM91 1Q105 3 114 1V21Q105 23 91 21ZM114 21L137 15V35L114 41ZM0 41Q14 34 24 32V52Q14 54 0 61ZM24 52Q34 50 46 51V72Q33 71 24 73ZM46 31Q58 31 68 35V55Q56 51 46 51ZM68 55Q80 60 91 61V82Q81 81 68 77ZM91 41Q105 43 114 41V61Q105 63 91 61ZM114 61L137 55V77L114 83Z" fill="#1d305a"/>
+  <path d="M24 -8Q44 -14 68 -5V77Q40 69 24 73Z" fill="url(#sheen)" opacity=".42"/>
+ </g>
+</g>
+</g>
+<g class="mint-runner"><g transform="translate(639 215) scale(.352)">
+  <ellipse cx="16" cy="100" rx="140" ry="39" fill="url(#shade)"/>
+  <circle r="100" fill="url(#mint)"/><use xlink:href="#shine"/>
+</g>
+<path d="M698 194L766 166M684 214L712 203" stroke="white" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g class="blue-runner"><ellipse cx="433" cy="301" rx="98" ry="29" transform="rotate(-5 433 301)" fill="url(#shade)"/>
+<path d="M424 192L610 159L481 210L550 208L418 249Z" fill="#fff" opacity=".77"/>
+<g transform="translate(432 218) scale(.665)"><circle r="100" fill="url(#blue)"/><use xlink:href="#shine"/></g>
+<path d="M424 292L462 285M467 284L518 274M357 161L390 154" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</g>
+<g class="gold-runner"><g transform="translate(524 373) rotate(-9)">
+ <ellipse cx="13" cy="68" rx="106" ry="27" fill="url(#shade)"/>
+ <path d="M6 -54L216 -79L35 -39L133 -38L11 -10" fill="#fffbe9"/>
+ <circle r="71" fill="url(#yellow)"/><use xlink:href="#shine" transform="scale(.71)"/>
+</g>
+</g>
+<g class="hero-shadow"><ellipse cx="288" cy="432" rx="146" ry="35" transform="rotate(4 288 432)" fill="url(#shade)"/>
+</g>
+<g class="whoosh"><path d="M531 257L275 306L277 390L449 329L331 339L502 289L386 301Z" fill="#fff" opacity=".86"/>
+<path d="M152 386C115 416 175 446 298 454C337 456 364 457 399 451C238 447 149 419 152 386Z" fill="white"/>
+<path d="M236 404Q300 434 374 428M434 411L516 400M480 273L533 263" stroke="white" stroke-width="4.4" stroke-linecap="round"/>
+</g>
+<g class="shadow-pair" fill="url(#shade)"><ellipse cx="187" cy="390" rx="100" ry="23"/><ellipse cx="370" cy="440" rx="94" ry="23"/></g>
+<g class="red-group">
+ <g class="red-original"><g class="hop"><use xlink:href="#ruby"/></g></g>
+ <g class="red-copy"><use xlink:href="#ruby"/></g>
+</g>
+<path class="bang" d="M92 334L58 318M121 313L91 273M107 355L83 360" stroke="#2452d2" stroke-width="7" stroke-linecap="round"/>
+<g class="sparks" fill="#ffbb12">
+ <use xlink:href="#spark" transform="translate(104 160) rotate(-13) scale(1.12)"/>
+ <use xlink:href="#spark" transform="translate(411 84) rotate(9) scale(1.04)"/>
+ <use xlink:href="#spark" transform="translate(437 104) scale(.48)"/>
+ <use xlink:href="#spark" transform="translate(57 471) scale(.75)"/>
+</g>
+<g class="sparks" fill="white">
+ <use xlink:href="#spark" transform="translate(368 356) rotate(-9) scale(1.11)"/>
+ <use xlink:href="#spark" transform="translate(619 316) rotate(6) scale(.85)"/>
+ <use xlink:href="#spark" transform="translate(338 188) scale(.6)"/>
+ <use xlink:href="#spark" transform="translate(668 100) scale(.69)"/>
+</g>
+<g class="confetti" stroke-linecap="round" stroke-width="8">
+ <path d="M311 67l7 -19M651 287l13 -15M193 530l-8 14" stroke="#fe6557"/>
+ <path d="M47 240l-16 5M448 511l17 -4M697 143l14 -8" stroke="#3686ff"/>
+ <path d="M121 87l-10 -14M134 493l-9 10M725 489l13 9" stroke="#1fca97"/>
+</g>
+<g class="turbo" fill="none" stroke="#fff" stroke-linecap="round">
+ <path d="M100 349Q99 472 441 474" pathLength="100" stroke-width="6"/>
+ <path d="M142 335C82 408 243 484 475 453" pathLength="100" stroke-width="4"/>
+ <path d="M700 201Q610 252 332 268" pathLength="100" stroke-width="5"/>
+</g>
+     </svg>
+     <div class="demo" hidden>
+      <button class="tap-red" type="button" tabindex="-1" aria-label="点击红球，演示分裂"></button>
+      <button class="split-key" type="button" aria-label="试试分裂，六秒内选择一颗红球保留">
+       <img src="assets/split.svg" alt=""><span>试试分裂</span><b hidden></b>
+      </button>
+      <button type="button" class="ball-choice original" aria-pressed="false" hidden><span>本体</span></button>
+      <button type="button" class="ball-choice copy" aria-pressed="false" hidden><span>分身</span></button>
+      <div class="visually-hidden" role="status" id="announcement"></div>
+     </div>
+    </div>
+    <div class="hero-copy">
+     <div class="award"><svg class="icon" aria-hidden="true"><use href="#ico-trophy"/></svg>学院路 Game Jam 2026 <span>入围作品</span></div>
+     <h1><img src="assets/marble-party.svg" alt="弹珠派对" width="400" height="128" fetchpriority="high"></h1>
+     <h2>看弹珠赛跑，也能<span>亲手反超。</span></h2>
+     <p>弹珠自动竞速，赛前押冠军，赛中打出连招。<br>三局过后，累计筹码最多的人获胜。</p>
+     <div class="actions">
+      <a class="primary" href="assets/marble-party.mp4" data-film="race"><svg class="icon" aria-hidden="true"><use href="#ico-play"/></svg>观看实机 <time datetime="PT24S">00:24</time></a>
+      <a class="try-game" href="https://github.com/sanling3/sanling3.github.io/releases/download/v1.02/MarbleParty-v1.02-Windows-x64.zip" aria-haspopup="dialog" aria-controls="trial" aria-label="下载试玩，Windows 64 位，约 80 MB"><svg class="icon" aria-hidden="true"><use href="#ico-get"/></svg>下载试玩</a>
+      <a class="secondary" href="#design">查看设计<svg class="icon" aria-hidden="true"><use href="#ico-down"/></svg></a>
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="meta"><dl class="wrap">
+   <div><dt><svg class="icon" aria-hidden="true"><use href="#ico-captain"/></svg>我的职责</dt><dd>队长 · 玩法策划 · 核心程序</dd></div>
+   <div><dt><svg class="icon" aria-hidden="true"><use href="#ico-calendar"/></svg>开发周期</dt><dd>4 人团队 · 14 天</dd></div>
+   <div><dt><svg class="icon" aria-hidden="true"><use href="#ico-code"/></svg>开发工具</dt><dd>Godot 4.6 · GDScript</dd></div>
+   <div><dt><svg class="icon" aria-hidden="true"><use href="#ico-players"/></svg>游玩方式</dt><dd>单人 / 最多 4 人局域网</dd></div>
+  </dl></div>
+ </section>
+ <section id="design" class="wrap section">
+  <div class="section-title"><span class="number">01</span><h2>玩法设计</h2><span class="en">GAME DESIGN</span></div>
+  <div class="stills marbles" role="group" aria-label="弹珠派对实机截图">
+   <a class="still" href="assets/pick.jpg" data-group="marbles" data-title="选择弹珠" aria-label="放大查看选择弹珠">
+    <span class="media"><img loading="lazy" src="assets/pick.jpg" width="1760" height="1100" alt="四种颜色的弹珠中，红球被选中"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">选择弹珠</span>
+   </a>
+   <a class="still" href="assets/deck.jpg" data-group="marbles" data-title="配牌与押注" aria-label="放大查看配牌与押注">
+    <span class="media"><img loading="lazy" src="assets/deck.jpg" width="1760" height="1100" alt="赛前调整八张牌，在右侧选择看好的冠军和下注金额"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">配牌与押注</span>
+   </a>
+   <a class="still" href="assets/start.jpg" data-group="marbles" data-title="水岸回环起跑" aria-label="放大查看水岸回环起跑">
+    <span class="media"><img loading="lazy" src="assets/start.jpg" width="1760" height="1100" alt="八颗弹珠在水面赛道起跑，底部是六张起手牌"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">水岸回环起跑</span>
+   </a>
+   <a class="still" href="assets/wave.jpg" data-group="marbles" data-title="水流阻挡领跑者" aria-label="放大查看水流阻挡领跑者">
+    <span class="media"><img loading="lazy" src="assets/wave.jpg" width="1760" height="1100" alt="星际环游中，一道横向水流挡在领先的弹珠前方"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">水流阻挡领跑者</span>
+   </a>
+  </div>
+  <div class="two measures">
+   <div class="explain">
+    <h3>分裂之后，留哪一颗？</h3>
+    <p>看弹珠赛跑时，我只要选了一个颜色，就会牵挂它能不能赢。我想把这种悬念留下，再让玩家自己决定什么时候出手。</p>
+    <div class="steps" role="group" aria-label="选择实机时刻">
+     <button type="button" data-shot="1" aria-pressed="true"><img class="mini-card" src="assets/split.svg" alt=""><time>00:07</time><span><b>分裂</b>　让两颗红球同时跑</span><svg class="icon" aria-hidden="true"><use href="#ico-right"/></svg></button>
+     <button type="button" data-shot="2" aria-pressed="false"><img class="mini-card" src="assets/attract.svg" alt=""><time>00:09</time><span><b>拉拢</b>　把领先的黄球拉回来</span><svg class="icon" aria-hidden="true"><use href="#ico-right"/></svg></button>
+     <button type="button" data-shot="3" aria-pressed="false"><span class="mini-ball" aria-hidden="true"></span><time>00:12</time><span><b>选择</b>　保留冲出球群的分身</span><svg class="icon" aria-hidden="true"><use href="#ico-right"/></svg></button>
+    </div>
+   </div>
+   <figure class="moment">
+    <div class="frame-view">
+     <a id="zoomShot" class="media" href="assets/move-1.jpg" aria-label="放大查看分裂画面">
+      <img width="1280" height="800" src="assets/move-1.jpg" alt="红球一分为二，左侧出现分身视角，黄球暂列第一" id="shotPhoto">
+      <span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span>
+     </a>
+     <a href="assets/marble-party.mp4#t=7" data-film="race" data-start="7" class="shot replay" aria-label="从分裂操作开始看实机"><svg class="icon" aria-hidden="true"><use href="#ico-play"/></svg>从这里播放</a>
+    </div>
+    <figcaption aria-live="polite" id="shotText">红球暂列第二。打出「分裂」后，左上角出现分身视角，我有 6 秒决定留下哪一颗。</figcaption>
+   </figure>
+  </div>
+  <div class="two bets">
+   <div class="explain">
+    <h3>为什么我要帮对手冲线？</h3>
+    <p>如果只看名次，我最想带的就是加速牌。于是我把胜负改成三局累计筹码，让判断赛况和干扰对手也有回报。</p>
+    <p>这局我押了朋友的球。眼看有人要追上他，我反而愿意帮他挡一下。下一局可以根据地图换掉最多两张牌，再决定站在哪一边。</p>
+    <p class="hint"><b>试一下</b>　以第四名为例，押中冠军可拿回两倍本金。切换到“押错”，看看冒这个险要付出多少。</p>
+   </div>
+   <form class="calculator" aria-label="筹码结算演算">
+    <div class="sheet-title"><b><i class="chips" aria-hidden="true"></i>单局结算</b><small>规则演算 · v1.02</small></div>
+    <div class="controls">
+     <div class="level"><label for="rank">我的名次</label><select id="rank"><option value="30">第 1 名</option><option value="20">第 2 名</option><option value="10">第 3 名</option><option selected value="5">第 4 名</option></select></div>
+     <div class="level"><label for="stake">下注筹码</label><input type="range" aria-label="下注筹码" id="stake" min="0" max="30" step="5" value="30"><output for="stake" id="amount">30</output></div>
+     <div class="level"><span id="bet-heading">预测冠军</span><div class="toggle" role="group" aria-labelledby="bet-heading"><button type="button" aria-pressed="true" id="win">押中</button><button type="button" aria-pressed="false" id="lose">押错</button></div></div>
+    </div>
+    <div class="receipt" aria-live="polite" aria-atomic="true"><div><span id="formula">名次奖 5 ＋ 返还 60 − 本金 30</span><strong id="net">+35</strong></div><p id="compare">比不下注的第一名多赚 5 枚筹码。</p></div>
+   </form>
+  </div>
+  <div class="refill">
+    <div><h3>手牌打完，后半程只能看？</h3><p>早期试玩有人说，开局用完手牌，后面就很无聊。我把一部分补牌机会留到中后段。现在每人组 8 张牌，起手发 6 张。领先者到达进度节点时，全员都能获得补牌机会。手里有空位才补，次数可以留着用。</p></div>
+    <div class="race-rule"><ol aria-label="领跑者到达各个节点时的补牌规则">
+     <li><b>起跑</b><i></i>起手 6 张<small>可补 2 次</small></li>
+     <li><b>33%</b><i></i>全员 +4 次<small>补牌机会</small></li>
+     <li><b>66%</b><i></i>全员 +6 次<small>补牌机会</small></li>
+     <li><b>终点</b><i></i>结算筹码<small>带入下一局</small></li>
+    </ol>
+     <button class="rerun" type="button" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 1.6 6M4 4v7h7"/></svg>
+      重播补牌过程
+     </button>
+    </div>
+  </div>
+ </section>
+ <section id="development" class="dev">
+  <div class="wrap section">
+   <div class="section-title"><span class="number">02</span><h2>开发复盘</h2><span class="en">DEVELOPMENT</span></div>
+   <div class="two testing">
+    <div class="explain">
+     <h3>一条岔路，能差 20 秒？</h3>
+     <p>在工厂巡游中，顺利通过地面线的弹珠平均比走下坡线快约 20 秒，玩家却很难控制自己走哪边。我提出先把平均耗时差控制在 5 秒左右，团队调整赛道后再用同样的条件复测。</p>
+     <div class="test-chart" role="img" aria-label="工厂巡游两条路线成功样本的平均耗时差从 20.04 秒降至 4.45 秒">
+      <div><b>调整前</b><i style="--w:100%"></i><strong>20.04 秒</strong></div>
+      <div><b>复测后</b><i style="--w:22.2056%"></i><strong>4.45 秒</strong></div>
+     </div>
+     <p class="fine">每轮每路 60 次，关闭卡牌和球间碰撞，比较入口至汇合点的成功样本均值。地面线掉落由 7 次降至 0 次，复测共 120 次全部通过。</p>
+     <details class="method"><summary>怎么测的？下一步怎么改？<svg class="icon" aria-hidden="true"><use href="#ico-plus"/></svg></summary>
+      <p>两路都以 6 米/秒进入，改变横向起点和出发时间，让弹珠遇到不同位置的机关。复测时，下坡线平均 50.77 秒，地面线平均 46.32 秒。</p>
+      <p>路线耗时接近了，玩家能否选中想走的路还要单独验证。我会在岔路前让玩家说出意图，再记录实际路线、手里有没有方向牌，以及是否来得及出牌。</p>
+     </details>
+    </div>
+    <div class="tracks">
+     <figure><a id="mapLink" class="media" href="assets/factory.jpg" aria-label="放大工厂巡游实机画面"><img id="mapImage" src="assets/factory.jpg" alt="工厂巡游赛道，俯视实机画面" loading="lazy" width="1264" height="790"><span class="zoom"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></a>
+      <figcaption aria-live="polite"><b id="mapName">工厂巡游</b><span id="mapN">01 / 05</span><p id="mapDesc">宽窄道交替，弹珠在岔路分开，又在漏斗和旋转机关前聚到一起。</p></figcaption>
+     </figure>
+     <div class="thumbs" role="group" aria-label="浏览五张地图">
+      <button type="button" aria-pressed="true" data-desc="宽窄道交替，弹珠在岔路分开，又在漏斗和旋转机关前聚到一起。"><img loading="lazy" src="assets/factory.jpg" alt="" width="120" height="75"><span>工厂巡游</span></button>
+      <button type="button" aria-pressed="false" data-desc="高楼之间的多层赛道，穿过分叉和汇合点后，还有连续的上坡。"><img loading="lazy" src="assets/city.jpg" alt="" width="120" height="75"><span>都市穿行</span></button>
+      <button type="button" aria-pressed="false" data-desc="回环赛道穿过水面，在摆锤与旋转门前，出牌时机比一味加速更重要。"><img loading="lazy" src="assets/water.jpg" alt="" width="120" height="75"><span>水岸回环</span></button>
+      <button type="button" aria-pressed="false" data-desc="拱桥、漏斗和连续落差，让一次碰撞就有可能改变下坡路线。"><img loading="lazy" src="assets/cliff.jpg" alt="" width="120" height="75"><span>悬崖落差</span></button>
+      <button type="button" aria-pressed="false" data-desc="在星球与星环之间连续下坡，路面时宽时窄，球群也随之聚散。"><img loading="lazy" src="assets/space.jpg" alt="" width="120" height="75"><span>星际环游</span></button>
+     </div>
+    </div>
+   </div>
+   <div class="build two">
+    <div class="explain">
+     <h3>四个人，怎样在 14 天里做完？</h3>
+     <p>作为队长，我先把赛道拆成可以独立制作和拼接的零件，和队友排定玩法、美术的优先级。之后我负责合并分支，把地图、界面、卡牌和声音接进三局流程，跟进试玩、调优和打包。</p>
+    </div>
+    <div class="notes">
+     <details open><summary>局域网里，谁来判定出牌？<svg class="icon" aria-hidden="true"><use href="#ico-plus"/></svg></summary><p>客户端发起请求，房主校验出牌并统一模拟弹珠碰撞。我把运动同步设为每秒 20 次，排名和机关每秒 5 次，卡牌状态有变化才发，另每 2 秒补发完整状态。客户端丢弃过期快照，用插值和短时外推平滑运动。</p></details>
+     <details><summary>上千个推力区，怎么减少物理开销？<svg class="icon" aria-hidden="true"><use href="#ico-plus"/></svg></summary><p>原先，都市穿行的 1,341 个推力区每帧都要检测弹珠。我改成让每颗球通过空间索引查找附近的区域，只选一个区域施力。都市穿行同机、固定起点的 3 秒短测中，两个版本的物理处理耗时从 5.76 ms 降至 3.50 ms。这个对比包含版本里的其他改动。</p></details>
+     <details><summary>我和队友各自负责什么？<svg class="icon" aria-hidden="true"><use href="#ico-plus"/></svg></summary><p>我负责核心规则与数值、弹珠物理、卡牌系统、比赛流程、实时排名、局域网联机、人机行为和整合优化。王喆负责主视觉与交互，陈依凡负责关卡搭建与测试，孔令贤负责部分卡牌效果、贴图和音频。</p><p>开发中用 AI 辅助白盒搭建、编程、排错、自动化测试与文档整理。我负责规则取舍、试玩和验收。</p></details>
+    </div>
+   </div>
+  </div>
+ </section>
+ <div class="night"><div class="lights" aria-hidden="true"></div>
+ <section class="wrap section" id="more">
+  <div class="section-title"><span class="number">03</span><h2>其他作品</h2><span class="en">MORE WORK</span></div>
+  <article class="two unity">
+   <a class="media cover" data-group="balance" data-title="衡·容器 · 开始画面" href="assets/vessel.jpg" aria-label="放大查看衡·容器开始画面"><img src="assets/vessel.jpg" alt="黑白手绘的主角抱着发光的容器" width="1920" height="1080" loading="lazy"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></a>
+   <div class="explain">
+    <div class="tech">2026.10　/　UNITY 2022.3　+　C#</div>
+    <h3>衡·容器</h3>
+    <p>一款 2D 横版动作探索游戏。玩家在森林与洞穴间穿行，解锁远攻、二段跳和幽灵冲刺。遇到树妖时，击败本体可以获得属性碎片，打碎控制它的恶意核心则能救下它，学会回血技能「调息」。</p>
+    <p><b>我的工作</b>　参与角色控制与战斗迭代、树妖的攻守节奏和结局规则开发，完成存档续读与团队功能整合。</p>
+   </div>
+  </article>
+  <div class="stills balance" role="group" aria-label="衡·容器场景截图与树妖出场演示">
+   <a class="still" href="assets/forest.jpg" data-group="balance" data-title="林间相遇" aria-label="放大查看林间相遇">
+    <span class="media"><img loading="lazy" src="assets/forest.jpg" width="1216" height="684" alt="主角走近树下戴宽檐帽的角色"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">林间相遇</span>
+   </a>
+   <a class="still" href="assets/crystal.jpg" data-group="balance" data-title="水晶洞的断口" aria-label="放大查看水晶洞的断口">
+    <span class="media"><img loading="lazy" src="assets/crystal.jpg" width="1920" height="1080" alt="水晶洞关卡开发画面，荧光照亮断口和下方的落脚点"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">水晶洞的断口</span>
+   </a>
+   <a class="still" href="assets/slime.jpg" data-group="balance" data-title="洞穴里的史莱姆" aria-label="放大查看洞穴里的史莱姆">
+    <span class="media"><img loading="lazy" src="assets/slime.jpg" width="1088" height="612" alt="暖色洞穴中，主角和一只跳跃的史莱姆相遇"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">洞穴里的史莱姆</span>
+   </a>
+   <a class="still vessel" href="assets/treant.mp4" data-film="vessel" aria-label="播放树妖登场，5 秒，无声">
+    <span class="media"><img loading="lazy" src="assets/arrival.jpg" width="1280" height="720" alt="树妖在主角身后现身"><span class="clip-time"><svg class="icon" aria-hidden="true"><use href="#ico-play"/></svg>00:05</span></span>
+    <span class="still-name">树妖登场</span>
+   </a>
+  </div>
+ </section>
+ </div>
+</main>
+<footer id="contact">
+ <div class="wrap">
+  <div class="identity"><img src="assets/controller.svg" alt="" width="58" height="52" loading="lazy"><div><h2>张子帆 <span>游戏设计与开发</span></h2><p>安徽理工大学 · 计算机科学与技术 · 2028 届本科</p></div></div>
+  <div class="foot-actions"><a class="email" href="mailto:2142928930@qq.com"><svg class="icon" aria-hidden="true"><use href="#ico-mail"/></svg>2142928930@qq.com</a><button type="button" id="copy" aria-label="复制邮箱" title="复制邮箱"><svg class="icon" aria-hidden="true"><use href="#ico-copy"/></svg></button><span id="copied" role="status"></span></div>
+  <a class="top" href="#home" aria-label="回到顶部"><svg class="icon" aria-hidden="true"><use href="#ico-down"/></svg></a>
+ </div>
+</footer>
+<dialog id="viewer" aria-labelledby="caption">
+ <div class="dialog-title"><h2 id="caption">实机演示</h2><button type="button" class="close" aria-label="关闭查看器" autofocus><svg class="icon" aria-hidden="true"><use href="#ico-close"/></svg></button></div>
+ <video controls playsinline preload="none" hidden></video>
+ <img id="fullMap" alt="" hidden>
+ <div class="viewer-foot">
+  <div id="galleryControls" hidden>
+   <button type="button" id="previousPhoto" aria-label="上一张"><svg class="icon" aria-hidden="true"><use href="#ico-right"/></svg></button>
+   <span id="photoIndex" aria-live="polite"></span>
+   <button type="button" id="nextPhoto" aria-label="下一张"><svg class="icon" aria-hidden="true"><use href="#ico-right"/></svg></button>
+  </div>
+  <span id="videoInfo"></span><a id="direct">单独打开 <svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a></div>
+</dialog>
+<dialog id="trial" aria-labelledby="trialTitle" aria-describedby="trialHelp">
+ <div class="trial-body">
+  <div class="trial-head">
+   <img src="assets/controller.svg" width="38" height="34" alt="">
+   <h2 id="trialTitle">弹珠派对 <span>试玩版</span></h2>
+   <button type="button" id="dismissTrial" aria-label="关闭试玩下载"><svg class="icon" aria-hidden="true"><use href="#ico-close"/></svg></button>
+  </div>
+  <div class="trial-info">Windows 64 位　·　v1.02　·　约 80 MB</div>
+  <div id="trialHelp">
+   <p>完整解压后，双击 <strong>弹珠派对1.02.exe</strong>。请把同目录的 PCK 和 DLL 文件保留在原处。</p>
+   <p>可以单人游玩，也可以在同一局域网内和朋友一起玩，最多 4 人。</p>
+  </div>
+  <div class="trial-buttons">
+   <a id="zipLink" href="https://github.com/sanling3/sanling3.github.io/releases/download/v1.02/MarbleParty-v1.02-Windows-x64.zip" download="MarbleParty-v1.02-Windows-x64.zip"><svg class="icon" aria-hidden="true"><use href="#ico-get"/></svg>下载 ZIP</a>
+   <button id="copyTrial" type="button"><svg class="icon" aria-hidden="true"><use href="#ico-copy"/></svg>复制下载链接</button>
+  </div>
+  <div class="trial-status" role="status">用手机浏览时，可复制链接到电脑下载。</div>
+  <input type="text" id="trialUrl" readonly hidden aria-label="试玩包下载地址">
+  <a class="release" href="https://github.com/sanling3/sanling3.github.io/releases/tag/v1.02" target="_blank" rel="noopener noreferrer">在 GitHub 查看发布页 <svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+ </div>
+</dialog>
+</body>
+</html>
