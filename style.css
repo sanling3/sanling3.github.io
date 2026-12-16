@@ -117,7 +117,24 @@ dt .icon{position:absolute;left:-52px;top:7px;width:35px;height:35px;stroke-widt
 figcaption{margin-top:14px;font-size:15px;color:var(--text);line-height:1.75}
 .moment figcaption{min-height:3.5em;display:flex;align-items:baseline;gap:10px}
 .moment figcaption:before{content:"";width:9px;height:9px;flex:none;border-radius:100%;background:#ff675a}
-.bets,.build{margin-top:65px;padding-top:65px;border-top:1px solid var(--line)}
+.bets,.build,.chase{margin-top:65px;padding-top:65px;border-top:1px solid var(--line)}
+.chase{grid-template-columns:1fr 1.05fr}
+.chase p b{white-space:nowrap}
+.current{overflow:hidden;border:1px solid #cbdff0;border-radius:18px;background:linear-gradient(#f3faff,#d8f3ff 83%);box-shadow:0 4px 0 #cfdfef}
+.current-head,.current figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 24px}
+.current-head b{font-size:18px}
+.versions{display:flex;flex:none;padding:3px;border-radius:24px;background:#fff;border:1px solid #c4d7ed}
+.versions button{padding:5px 14px;border-radius:22px;font-size:14px;color:#4a5d7c;font-weight:650}
+.versions button[aria-pressed=true]{background:#265ada;color:white}
+.current-track{display:block;width:100%;height:auto}
+.current-front{transition:transform .42s cubic-bezier(.23,.72,.28,1)}
+.current[data-version=before] .current-front{transform:translateX(-110px)}
+.current[data-version=before] .distance{opacity:0}
+.current[data-version=before] .water-label{transform:translateX(-95px)}
+.current figcaption{margin-top:5px;font-size:14px;line-height:1.6}
+.current figcaption a{white-space:nowrap;color:#1c51bf;font-weight:bold}
+.current figcaption a:hover{text-decoration:underline}
+.current figcaption .icon{margin-left:3px;width:15px}
 .bets{grid-template-columns:1.1fr .95fr}
 .bets .explain{order:2}
 .explain p.hint{border-left:3px solid #ffcc45;padding-left:16px;font-size:15px;line-height:1.8;margin-top:24px}
@@ -189,7 +206,7 @@ details[open] summary .icon{transform:rotate(45deg)}
 .tech{color:#196979;margin-bottom:10px}
 .unity h3{font-size:33px}
 .unity p{font-size:16px}
-.cover,.vessel .media{background:#141719}
+.cover{background:#141719}
 .frame-view{position:relative}
 .frame-view .shot:hover{background:#214ed1}
 .stills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
@@ -207,13 +224,11 @@ details[open] summary .icon{transform:rotate(45deg)}
 .balance .still:first-child{--dot:#50a15b}
 .still:hover .still-name,.still:focus-visible .still-name{color:var(--blue)}
 .still:hover img,.still:focus-visible img{transform:scale(1.035)}
-.magnify,.clip-time{position:absolute;display:flex;align-items:center;justify-content:center;color:white;border:1px solid #ffffff70;border-radius:28px;bottom:12px;right:12px;background:#0d1b36dc;gap:4px;font:bold 13px/1.1 Consolas,monospace;transition:opacity .2s}
+.magnify{position:absolute;display:flex;align-items:center;justify-content:center;color:white;border:1px solid #ffffff70;border-radius:28px;bottom:12px;right:12px;background:#0d1b36dc;gap:4px;font:bold 13px/1.1 Consolas,monospace;transition:opacity .2s}
 .magnify{height:32px;width:32px;opacity:0}
-.clip-time{top:12px;bottom:auto;padding:8px 12px 8px 8px}
 .cover .magnify{left:48%;right:auto;bottom:12px}
 .frame-view .magnify{bottom:16px;left:16px;right:auto}
 .still:hover .magnify,a.media:hover .magnify,.media:focus-visible .magnify,.still:focus-visible .magnify{opacity:1}
-.still:hover .clip-time{background:#1c51d8}
 a[data-group],#zoomShot,#mapLink{cursor:zoom-in}
 @media(hover:none){
  .magnify{opacity:1;width:26px;height:26px;right:8px;bottom:8px;background:#0d1b369c}
@@ -272,7 +287,6 @@ dialog::backdrop{background:#07122ad9;backdrop-filter:blur(6px)}
 .viewer-foot a{white-space:nowrap;color:white}
 .viewer-foot .icon{width:15px}
 video{max-height:75dvh;background:black;aspect-ratio:8 / 5}
-video.vclip{aspect-ratio:16 / 9}
 #fullMap{max-height:calc(100dvh - 125px);object-fit:contain;touch-action:pan-y pinch-zoom;user-select:none}
 #galleryControls{display:flex;align-items:center;gap:6px;color:white}
 #galleryControls button{display:grid;place-items:center;width:40px;height:40px;color:white;border:1px solid #ffffff45;border-radius:50%}
@@ -347,7 +361,6 @@ video.vclip{aspect-ratio:16 / 9}
  .balance{margin-top:25px}
  .still-name{gap:7px;font-size:13px;margin-top:7px}
  .still .media{border-radius:10px}
- .clip-time{right:7px;top:7px;bottom:auto;font-size:12px;padding:4px 8px 4px 5px}
  .frame-view .magnify{bottom:10px;left:10px}
  #photoIndex{font-size:13px}
  .frame-view .shot{min-height:36px}
@@ -393,7 +406,7 @@ video.vclip{aspect-ratio:16 / 9}
  .replay,.zoom{right:10px;bottom:10px;font-size:12px;padding:6px 11px}
  .zoom{padding:9px}
  figcaption{margin-top:10px;font-size:14px}
- .bets,.build{margin-top:32px;padding-top:38px}
+ .bets,.build,.chase{margin-top:32px;padding-top:38px}
  .bets .explain{order:0}
  .refill{margin-top:42px;padding:24px 14px}
  .refill>div{padding-inline:6px}
@@ -418,7 +431,18 @@ video.vclip{aspect-ratio:16 / 9}
  .dialog-title h2{font-size:15px}
  .viewer-foot{padding:10px 12px;font-size:12px}
 }
+@media(max-width:1050px){
+ .current-head,.current figcaption{padding:14px;gap:6px}
+ .current-head b{font-size:15px}
+ .versions button{font-size:13px;padding:5px 10px}
+ .current figcaption{font-size:13px;align-items:flex-start}
+ .current-track text{font-size:21px}
+ #currentCaption{max-width:17em}
+}
 @media(max-width:375px){
+ .versions button{padding:6px 9px;font-size:12px}
+ .current-head b{font-size:14px}
+ .current-head{padding-inline:11px}
  :root{--side:5vw}
  .hero-copy p{font-size:min(4.4vw,15px)}
  .actions{gap:16px}

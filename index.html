@@ -13,9 +13,9 @@
   <meta property="og:image" content="https://sanling3.github.io/assets/start.jpg">
   <meta property="og:image:alt" content="《弹珠派对》水岸回环赛道实机">
   <link rel="icon" type="image/svg+xml" href="assets/controller.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261216">
   <link rel="stylesheet" href="motion.css">
-  <script defer src="site.js"></script>
+  <script defer src="site.js?v=20261216"></script>
   <script defer src="motion.js"></script>
 </head>
 <body>
@@ -237,6 +237,63 @@
     <div class="receipt" aria-live="polite" aria-atomic="true"><div><span id="formula">名次奖 5 ＋ 返还 60 − 本金 30</span><strong id="net">+35</strong></div><p id="compare">比不下注的第一名多赚 5 枚筹码。</p></div>
    </form>
   </div>
+  <article class="two chase" id="catch-up" aria-labelledby="chaseTitle">
+   <div class="explain">
+    <h3 id="chaseTitle">第一名跑远了，怎么追？</h3>
+    <p>试玩时，一旦第一名甩开球群，后面的玩家就很难再撞到他，手里好几张牌也跟着失去了用处。</p>
+    <p>我担心给落后者大幅提速，会抵消领跑者靠判断赢来的优势。于是我把追赶的时机交给玩家。「拉拢」能拉近 <b>6 米内</b>同层、无遮挡的对手。差距更大时，可以看准第一名前方的平地，打出「水流」把他往回推。</p>
+    <p>最初，水流一出现就和领跑的弹珠重叠。我们把生成点移到弹珠<b>前方 2 米</b>，给领跑者留出反应时间。</p>
+   </div>
+   <figure class="current" data-version="after" aria-label="水流卡的规则调整示意">
+    <div class="current-head">
+     <b>水流从哪里出现？</b>
+     <div role="group" class="versions" aria-label="比较水流生成位置" hidden>
+      <button type="button" data-version="before" aria-pressed="false">调整前</button>
+      <button type="button" data-version="after" aria-pressed="true">调整后</button>
+     </div>
+    </div>
+    <svg viewBox="0 0 520 184" class="current-track" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+     <defs>
+      <linearGradient id="lanePaint" x1="0" y1="0" x2="0" y2="1">
+       <stop stop-color="#ffeaa7"/><stop offset="1" stop-color="#ffcc65"/>
+      </linearGradient>
+      <linearGradient id="wavePaint" x1="0" y1="0" x2="1" y2="0">
+       <stop stop-color="#0b85e5"/><stop offset=".55" stop-color="#2ad4f6"/><stop offset="1" stop-color="#66e0ff" stop-opacity="0"/>
+      </linearGradient>
+      <g id="ruleBall"><circle r="100" fill="url(#yellow)"/><use href="#shine"/></g>
+     </defs>
+     <path d="M0 43H520V151H0Z" fill="#305cba"/>
+     <path d="M0 39H520V146H0Z" fill="#fff"/>
+     <path d="M0 42H520M0 143H520" stroke="#ff7758" stroke-width="6" stroke-dasharray="27 18"/>
+     <path d="M0 48H520V137H0Z" fill="url(#lanePaint)"/>
+     <path d="M0 92H520" stroke="#fff9" stroke-width="3.5" stroke-dasharray="20 17"/>
+     <path d="M146 77l15 15-15 15m19-30 15 15-15 15m284-30 15 15-15 15m19-30 15 15-15 15" stroke-width="6" stroke="#fff" fill="none" stroke-linejoin="round"/>
+     <g font-size="18" font-weight="700" fill="#223e67">
+      <text x="28" y="25">追赶者</text>
+      <text x="280" y="25" text-anchor="middle">领跑者</text>
+      <text x="455" y="25" text-anchor="middle" fill="#1565b2" class="water-label">逆流</text>
+     </g>
+     <g fill="#a4511936"><ellipse cx="54" cy="126" rx="24" ry="7"/><ellipse cx="104" cy="96" rx="21" ry="6"/><ellipse cx="281" cy="119" rx="29" ry="7"/></g>
+     <g transform="translate(53 102) scale(.24)"><use href="#ruby"/></g>
+     <g transform="translate(103 73) scale(.21)"><circle r="100" fill="url(#blue)"/><use href="#shine"/></g>
+     <g transform="translate(280 91) scale(.275)"><use href="#ruleBall"/></g>
+     <g class="current-front">
+      <path fill="url(#wavePaint)" d="M397 48h35v89h-35q-16-10-6-22t-1-22q-11-11 0-22t7-23Z"/>
+      <path d="M397 48q-18 12-7 23t0 22q-10 11 1 22t6 22" stroke="#098add" stroke-width="5" fill="none"/>
+      <path d="M401 50q-15 10-7 20t0 24q-8 8 1 19t6 22" stroke="white" stroke-width="3.5" fill="none"/>
+      <g fill="#fff"><circle cx="406" cy="76" r="3"/><circle cx="410" cy="67" r="2"/><circle cx="402" cy="107" r="3"/></g>
+      <path stroke="#086fbf" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M369 92h-31m10-10-10 10 10 10" fill="none"/>
+     </g>
+     <g class="distance" stroke="#285ec4" fill="none" stroke-width="2.5">
+      <path d="M280 155v16m0-8h32m45 0h33m0-8v16"/>
+      <text x="335" y="170" text-anchor="middle" font-size="20" font-weight="bold" stroke="none" fill="#204ba6">2 米</text>
+     </g>
+    </svg>
+    <figcaption><span id="currentCaption" aria-live="polite">水流在领跑者前方 2 米生成。</span>
+     <a href="assets/wave.jpg" data-group="water-rule" data-title="水流阻挡领跑者" aria-label="放大查看水流实机截图">实机截图<svg class="icon" aria-hidden="true"><use href="#ico-arrow"/></svg></a>
+    </figcaption>
+   </figure>
+  </article>
   <div class="refill">
     <div><h3>手牌打完，后半程只能看？</h3><p>早期试玩有人说，开局用完手牌，后面就很无聊。我把一部分补牌机会留到中后段。现在每人组 8 张牌，起手发 6 张。领先者到达进度节点时，全员都能获得补牌机会。手里有空位才补，次数可以留着用。</p></div>
     <div class="race-rule"><ol aria-label="领跑者到达各个节点时的补牌规则">
@@ -307,22 +364,22 @@
     <p><b>我的工作</b>　参与角色控制与战斗迭代、树妖的攻守节奏和结局规则开发，完成存档续读与团队功能整合。</p>
    </div>
   </article>
-  <div class="stills balance" role="group" aria-label="衡·容器场景截图与树妖出场演示">
-   <a class="still" href="assets/forest.jpg" data-group="balance" data-title="林间相遇" aria-label="放大查看林间相遇">
-    <span class="media"><img loading="lazy" src="assets/forest.jpg" width="1216" height="684" alt="主角走近树下戴宽檐帽的角色"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
-    <span class="still-name">林间相遇</span>
+  <div class="stills balance" role="group" aria-label="衡·容器场景与机制截图">
+   <a class="still" href="assets/wood-landing.jpg" data-group="balance" data-title="林间树桩" aria-label="放大查看林间树桩">
+    <span class="media"><img loading="lazy" src="assets/wood-landing.jpg" width="1056" height="594" alt="主角站在林间树桩上，头顶出现蓝色互动提示"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">林间树桩</span>
    </a>
-   <a class="still" href="assets/crystal.jpg" data-group="balance" data-title="水晶洞的断口" aria-label="放大查看水晶洞的断口">
-    <span class="media"><img loading="lazy" src="assets/crystal.jpg" width="1920" height="1080" alt="水晶洞关卡开发画面，荧光照亮断口和下方的落脚点"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
-    <span class="still-name">水晶洞的断口</span>
+   <a class="still" href="assets/dash-air.jpg" data-group="balance" data-title="空中冲刺" aria-label="放大查看空中冲刺">
+    <span class="media"><img loading="lazy" src="assets/dash-air.jpg" width="544" height="306" alt="主角从洞穴平台上方冲过，身后留下残影"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">空中冲刺</span>
    </a>
-   <a class="still" href="assets/slime.jpg" data-group="balance" data-title="洞穴里的史莱姆" aria-label="放大查看洞穴里的史莱姆">
-    <span class="media"><img loading="lazy" src="assets/slime.jpg" width="1088" height="612" alt="暖色洞穴中，主角和一只跳跃的史莱姆相遇"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
-    <span class="still-name">洞穴里的史莱姆</span>
+   <a class="still" href="assets/core-test.jpg" data-group="balance" data-title="树妖核心 · 机制测试" aria-label="放大查看树妖核心 · 机制测试">
+    <span class="media"><img loading="lazy" src="assets/core-test.jpg" width="928" height="522" alt="机制测试画面，主角站在阶梯顶端，树妖上方露出紫色核心"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">树妖核心 · 机制测试</span>
    </a>
-   <a class="still vessel" href="assets/treant.mp4" data-film="vessel" aria-label="播放树妖登场，5 秒，无声">
-    <span class="media"><img loading="lazy" src="assets/arrival.jpg" width="1280" height="720" alt="树妖在主角身后现身"><span class="clip-time"><svg class="icon" aria-hidden="true"><use href="#ico-play"/></svg>00:05</span></span>
-    <span class="still-name">树妖登场</span>
+   <a class="still" href="assets/grove-encounter.jpg" data-group="balance" data-title="树妖现身" aria-label="放大查看树妖现身">
+    <span class="media"><img loading="lazy" src="assets/grove-encounter.jpg" width="1184" height="666" alt="树妖从洞穴深处现身，主角在右侧与它对峙"><span class="magnify"><svg class="icon" aria-hidden="true"><use href="#ico-enlarge"/></svg></span></span>
+    <span class="still-name">树妖现身</span>
    </a>
   </div>
  </section>

@@ -101,6 +101,17 @@ $('.calculator').addEventListener('input', settle);
 $('.calculator').addEventListener('submit', event => event.preventDefault());
 settle();
 
+const waterRule = $('.current');
+const versionButtons = $$('.versions button');
+$('.versions').hidden = false;
+versionButtons.forEach(button => button.addEventListener('click', () => {
+  choose(versionButtons,button);
+  waterRule.dataset.version = button.dataset.version;
+  $('#currentCaption').textContent = button.dataset.version === 'before'
+    ? '水流与领跑的弹珠重叠。'
+    : '水流在领跑者前方 2 米生成。';
+}));
+
 const maps = $$('.thumbs button');
 const mapLink = $('#mapLink');
 maps.forEach((btn, i) => btn.addEventListener('click', () => {
@@ -129,11 +140,8 @@ const prepare = (event, title, info) => {
   return true;
 };
 $$('[data-film]').forEach(anchor => anchor.addEventListener('click', event => {
-  const main = anchor.dataset.film === 'race';
-  if (!prepare(event, main ? '弹珠派对 · 分裂与拉拢' : '衡·容器 · 树妖登场',
-    main ? '实机演示　/　00:24' : '出场演示　/　00:05　无声')) return;
+  if (!prepare(event, '弹珠派对 · 分裂与拉拢', '实机演示　/　00:24')) return;
   video.hidden = false;
-  video.classList.toggle('vclip', !main);
   video.src = anchor.href.split('#')[0];
   const start = Number(anchor.dataset.start || 0);
   if (start) video.currentTime = start;
@@ -169,7 +177,7 @@ function openGallery(event, items, current) {
 $$('[data-group]').forEach(anchor => anchor.addEventListener('click', event => {
   const group = $$('[data-group]').filter(item => item.dataset.group === anchor.dataset.group);
   openGallery(event, group.map(item => ({
-    title: item.dataset.title, src: item.href, alt: item.querySelector('img').alt
+    title: item.dataset.title, src: item.href, alt: item.querySelector('img')?.alt || item.dataset.title
   })), group.indexOf(anchor));
 }));
 mapLink.addEventListener('click', event => {
